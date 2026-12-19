@@ -1,8 +1,8 @@
 import json
 from langchain.agents import create_agent
 
-from src.model import chat_model
-from src.mcp_server.tools import get_server_status
+from model import chat_model
+from tools import get_server_status
 
 # reply = chat_model.invoke("Is my server running?")
 # print(reply.text)
@@ -29,5 +29,12 @@ agent = create_agent(
     system_prompt="You are a helpful assistant.Use tools to answer questions and keep your answers short."
 )
 
-result = agent.invoke({"messages":message})
-print("Agent result:", result["messages"][-1].text)
+# result = agent.invoke({"messages":message})
+# print("Agent result:", result["messages"][-1].text)
+
+
+for token, metadata in agent.stream(
+    {"messages":message},
+    stream_mode="messages",
+):
+    print(token.text, end="", flush=True)
